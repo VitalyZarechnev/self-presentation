@@ -100,7 +100,8 @@ export const EXPERIENCE_COPY_EN: Record<string, TExperienceCopy> = {
       {
         name: 'redmadrobot.ai — company site with AI search',
         period: 'May – Nov 2025',
-        description: 'AI search and suggestions, articles from a headless CMS, AI service integrations.',
+        description:
+          'AI search and suggestions, articles from a headless CMS, AI service integrations. The site won a Red Dot 2026 (Brands & Communication Design).',
       },
       {
         name: 'In-flight entertainment system for VIP aircraft (NDA)',

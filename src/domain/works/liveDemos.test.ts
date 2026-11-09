@@ -5,11 +5,11 @@ import { worksList } from './worksList';
 
 describe('liveDemos', () => {
   test.each(LOCALES)('%s: lists the four showcase demos in reading order', (locale) => {
-    expect(liveDemos[locale].map((demo) => demo.id)).toEqual(['geo-trips', 'market', 'bank', 'tic-tac-toe']);
+    expect(liveDemos[locale].map((demo) => demo.id)).toEqual(['redmadrobot', 'geo-trips', 'market', 'bank', 'tic-tac-toe']);
   });
 
   test.each(LOCALES)('%s: reuses names and tech of the widgets published on /works', (locale) => {
-    const published = liveDemos[locale].filter((demo) => demo.id !== 'tic-tac-toe');
+    const published = liveDemos[locale].filter((demo) => demo.href?.startsWith('/works'));
 
     published.forEach((demo) => {
       const work = worksList[locale].find((item) => item.id === demo.id);
@@ -28,6 +28,15 @@ describe('liveDemos', () => {
   test('anchors published demos to their /works section and keeps the game inline', () => {
     expect(liveDemos.ru.find((demo) => demo.id === 'market')?.href).toBe('/works#market');
     expect(liveDemos.en.find((demo) => demo.id === 'tic-tac-toe')?.href).toBeNull();
+  });
+
+  test('the production site links to its own language version and to the award', () => {
+    const ru = liveDemos.ru.find((demo) => demo.id === 'redmadrobot');
+    const en = liveDemos.en.find((demo) => demo.id === 'redmadrobot');
+    expect(ru).toMatchObject({ href: 'https://redmadrobot.ai', external: true });
+    expect(en).toMatchObject({ href: 'https://redmadrobot.com', external: true });
+    expect(ru?.award?.href).toBe('https://www.red-dot.org/project/redmadrobotcom-92522');
+    expect(en?.award).toEqual(ru?.award);
   });
 
   test.each(LOCALES)('%s: extras are the external works with their own links', (locale) => {

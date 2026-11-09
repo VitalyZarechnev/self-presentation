@@ -127,7 +127,9 @@ const experienceRu: readonly TExperience[] = [
       {
         name: 'redmadrobot.ai — сайт компании с AI-поиском',
         period: 'Май – ноя 2025',
-        description: 'Интеграция AI-поиска и подсказок, вывод статей из headless-CMS, интеграция AI-сервисов.',
+        role: 'Lead Frontend',
+        description:
+          'Интеграция AI-поиска и подсказок, вывод статей из headless-CMS, интеграция AI-сервисов. Сайт получил Red Dot 2026 (Brands & Communication Design).',
         stack: ['React', 'Next.js', 'TanStack Query', 'Zod', 'Strapi', 'Vitest'],
       },
       {

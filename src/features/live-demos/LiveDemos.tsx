@@ -36,9 +36,9 @@ const MESSAGES = {
   },
 } as const;
 
-function layoutFor(demo: TLiveDemo): TDemoCardLayout {
+function layoutFor(demo: TLiveDemo, index: number): TDemoCardLayout {
   if (demo.id === 'tic-tac-toe') return 'inline';
-  return demo.id === 'bank' ? 'feature_reverse' : 'feature';
+  return index % 2 === 0 ? 'feature' : 'feature_reverse';
 }
 
 function previewFor(demo: TLiveDemo, locale: TLocale) {
@@ -56,8 +56,8 @@ export default function LiveDemos() {
   return (
     <div className={classes.live_demos}>
       <div className={classes.live_demos__grid}>
-        {cardDemos.map((demo) => (
-          <DemoCard key={demo.id} demo={demo} layout={layoutFor(demo)} preview={previewFor(demo, locale)} />
+        {cardDemos.map((demo, index) => (
+          <DemoCard key={demo.id} demo={demo} layout={layoutFor(demo, index)} preview={previewFor(demo, locale)} />
         ))}
       </div>
 

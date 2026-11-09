@@ -2,7 +2,7 @@ import { LOCALES, TLocale, TLocalized } from '@domain/locale/locale';
 
 import { TWork, worksList } from './worksList';
 
-export type TLiveDemoId = 'geo-trips' | 'market' | 'bank' | 'tic-tac-toe';
+export type TLiveDemoId = 'redmadrobot' | 'geo-trips' | 'market' | 'bank' | 'tic-tac-toe';
 
 export type TLiveDemo = {
   id: TLiveDemoId;
@@ -10,9 +10,15 @@ export type TLiveDemo = {
   proves: string;
   tech: readonly string[];
   href: string | null;
+  external?: boolean;
+  award?: { label: string; category: string; href: string };
 };
 
-type TPublishedId = Exclude<TLiveDemoId, 'tic-tac-toe'>;
+export const RED_DOT_URL = 'https://www.red-dot.org/project/redmadrobotcom-92522';
+const RED_DOT_AWARD = { label: 'Red Dot Award 2026', category: 'Brands & Communication Design', href: RED_DOT_URL };
+const SITE_TECH = ['React', 'Next.js', 'TanStack Query', 'Strapi'];
+
+type TPublishedId = Exclude<TLiveDemoId, 'tic-tac-toe' | 'redmadrobot'>;
 
 const PUBLISHED_IDS: readonly TPublishedId[] = ['geo-trips', 'market', 'bank'];
 
@@ -30,6 +36,29 @@ const PROOFS: TLocalized<Record<TPublishedId, string>> = {
     market:
       'A WebSocket trade stream: fixed-length history window, canvas sparkline, a feed in stable slots with no layout shift, and an offline demo mode.',
     bank: 'A mobile bank mock: six screens and an operation receipt driven by a single state reducer.',
+  },
+};
+
+const SITE_DEMO: TLocalized<TLiveDemo> = {
+  ru: {
+    id: 'redmadrobot',
+    name: 'redmadrobot.ai',
+    proves:
+      'Сайт red_mad_robot с AI-поиском и подсказками, статьи из headless-CMS. Вёл фронтенд как Lead Frontend; сайт получил Red Dot 2026.',
+    tech: SITE_TECH,
+    href: 'https://redmadrobot.ai',
+    external: true,
+    award: RED_DOT_AWARD,
+  },
+  en: {
+    id: 'redmadrobot',
+    name: 'redmadrobot.com',
+    proves:
+      'The red_mad_robot website with AI search and suggestions, articles from a headless CMS. I led the frontend; the site won a Red Dot 2026.',
+    tech: SITE_TECH,
+    href: 'https://redmadrobot.com',
+    external: true,
+    award: RED_DOT_AWARD,
   },
 };
 
@@ -56,7 +85,7 @@ function demosFor(locale: TLocale): readonly TLiveDemo[] {
     if (!work) throw new Error(`Live demo "${id}" is missing from worksList`);
     return { id, name: work.name, proves: PROOFS[locale][id], tech: work.tech, href: `/works#${id}` };
   });
-  return [...published, GAME_DEMO[locale]];
+  return [SITE_DEMO[locale], ...published, GAME_DEMO[locale]];
 }
 
 const byLocale = <T>(build: (locale: TLocale) => T): TLocalized<T> =>
